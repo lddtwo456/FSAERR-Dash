@@ -35,7 +35,12 @@ export function RPMTile({ id, green, yellow, red, limit, width, height }: Props)
         ctx.clearRect(0, 0, w, h);
 
         for (let i = 0; i < segments; i++) {
-            ctx.fillStyle = i * segmentValue + green < yellow ? 'green' : i * segmentValue + green< red ? 'yellow' : 'red';
+            if (i * segmentValue + green < val) {
+                ctx.fillStyle = i * segmentValue + green < yellow ? '#008000' : i * segmentValue + green < red ? '#ffc400' : '#cc0000';
+            } else {
+                ctx.fillStyle = '#00000046'
+            }
+            
             ctx.fillRect(i * segmentWidth + segmentPadding, segmentPadding, segmentWidth - segmentPadding * 2, h - segmentPadding * 2);
         }
         
