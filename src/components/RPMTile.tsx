@@ -27,7 +27,7 @@ export function RPMTile({ id, green, yellow, red, limit, width, height }: Props)
         const w = canvas.width;
         const h = canvas.height;
 
-        const segments = Math.round(w / (h * 0.333));
+        const segments = Math.round(w / (h * 0.4));
         const segmentWidth = w / segments;
         const segmentPadding = segmentWidth * 0.05;
         const segmentValue = (limit - green) / segments;
@@ -78,8 +78,11 @@ export function RPMTile({ id, green, yellow, red, limit, width, height }: Props)
     }, [value]);
 
     return (
-        <div ref={divRef} className="tile" aria-live="polite" style={{ width: width, height: height }}>
-            <canvas ref={canvasRef} style={{ width: '100%', height: '100%' }}></canvas>
+        <div className="tile" aria-live="polite" style={{ width: width, height: height, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+            <div ref={divRef} className="canvas-container" aria-live="polite" style={{ width: '100%', flex: 1, minHeight: 0, position: 'relative' }}>
+                <canvas ref={canvasRef} style={{ width: '100%', height: '100%' }}></canvas>
+            </div>
+            <h2 style={{ margin: 4 }}>{value === undefined ? '---' : value}</h2>
         </div>
     )
 }
